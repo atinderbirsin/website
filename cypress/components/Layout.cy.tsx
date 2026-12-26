@@ -38,12 +38,6 @@ describe('Layout Component', () => {
       cy.get('[data-testid="content"]').should('contain', 'Test content');
     });
 
-    // Skipping title test as Next.js Head component doesn't work reliably in Cypress component tests
-    // it('should render with custom meta title', () => {
-    //   mountLayout({ metaTitle: 'Test Page' });
-    //   cy.get('title').should('contain', 'JSON Schema - Test Page');
-    // });
-
     it('should render with white background when whiteBg is true', () => {
       mountLayout({ whiteBg: true });
       cy.get('main').parent().should('have.class', 'bg-white');

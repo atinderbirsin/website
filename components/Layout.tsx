@@ -21,12 +21,10 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import AnnouncementBanner from './AnnouncementBanner';
 import scrollToHashTarget from '~/lib/scrollToHashTarget';
-import MetaTags from './MetaTags';
 
 type Props = {
   children: React.ReactNode;
   mainClassName?: string;
-  metaTitle?: string;
   whiteBg?: boolean;
 };
 // apiKey and appId are set in the .env.local file
@@ -35,12 +33,7 @@ const algoliaApiKey: string = process.env.NEXT_PUBLIC_ALGOLIA_API_KEY as string;
 
 // const responsiveClasses = 'w-screen'
 
-export default function Layout({
-  children,
-  mainClassName,
-  metaTitle,
-  whiteBg,
-}: Props) {
+export default function Layout({ children, mainClassName, whiteBg }: Props) {
   const showMobileNav = useStore((s: any) => s.overlayNavigation === 'docs');
 
   const router = useRouter();
@@ -100,7 +93,6 @@ export default function Layout({
     return () => document.removeEventListener('click', handleCloseNavbar);
   }, [mobileNavRef]);
 
-  const newTitle = `JSON Schema${metaTitle ? ` - ${metaTitle}` : ''}`;
   return (
     <div className='min-h-screen relative flex flex-col justify-between '>
       <FaviconHead />
@@ -109,7 +101,6 @@ export default function Layout({
         data-domain='json-schema.org'
         src='https://plausible.io/js/script.tagged-events.js'
       ></script>
-      <MetaTags title={newTitle} />
       <Head>
         <meta
           key='viewport'

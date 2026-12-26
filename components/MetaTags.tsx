@@ -34,7 +34,7 @@ export type MetaTagsProps = {
 
 /**
  * Renders document title, description, Open Graph, and Twitter Card meta tags.
- * Uses consistent `key` props so page-level MetaTags override Layout defaults cleanly.
+ * Uses consistent `key` props so page-level MetaTags override the defaults set in _app cleanly.
  */
 export default function MetaTags({
   title,
